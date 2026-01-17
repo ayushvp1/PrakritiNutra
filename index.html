@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PrakritiNutra - AI-enabled personalized nutrition rooted in Ayurveda's 3,000-year wisdom. Discover your Prakriti and get tailored nutrition recommendations.">
+  <meta name="keywords" content="Ayurveda, Prakriti, personalized nutrition, Vata, Pitta, Kapha, precision health">
+  <title>PrakritiNutra™ — Precision Nutrition Rooted in Ancient Wisdom</title>
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ===================== -->
+  <!-- HOME / LANDING VIEW -->
+  <!-- ===================== -->
+  <div id="home" class="view active">
+    <section id="hero">
+      <img src="assets/hero_background_1768643074703.png" alt="Ayurveda meets modern science" class="hero-background">
+      
+      <div class="container hero-content">
+        <h1>Precision Nutrition Rooted in 3,000 Years of Wisdom</h1>
+        <p class="hero-subtitle">
+          Discover your unique Prakriti and unlock personalized nutrition designed by AI,<br>
+          guided by Ayurveda, and crafted for your metabolic diversity.
+        </p>
+        
+        <div class="hero-cta">
+          <button class="btn btn-primary btn-large" onclick="startAssessment()">
+            Discover Your Prakriti
+          </button>
+          <button class="btn btn-outline btn-large" onclick="showView('products')">
+            Explore Products
+          </button>
+        </div>
+        
+        <!-- Feature Highlights -->
+        <div class="features-grid">
+          <div class="card card-glass feature-card">
+            <div class="feature-icon">🧬</div>
+            <h3>AI-Powered Algorithm</h3>
+            <p>Validated Prakriti assessment translates into dosha-specific food formulations</p>
+          </div>
+          
+          <div class="card card-glass feature-card">
+            <div class="feature-icon">🌾</div>
+            <h3>Scientific Formulation</h3>
+            <p>Millet fermentation, pulse proteins, and micro-encapsulated Ayurvedic bioactives</p>
+          </div>
+          
+          <div class="card card-glass feature-card">
+            <div class="feature-icon">⚖️</div>
+            <h3>Precision Macros</h3>
+            <p>Customized ratios, glycemic load, fat quality, and functional phytonutrients</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Technology Overview Section -->
+    <section class="section" style="background: var(--bg-secondary);">
+      <div class="container">
+        <div class="section-header">
+          <h2>Beyond One-Size-Fits-All Nutrition</h2>
+          <p>
+            The WHO states that "one-size-fits-all nutrition" fails to address inter-individual metabolic diversity.<br>
+            PrakritiNutra™ solves this with India's 3,000-year-old precision health science.
+          </p>
+        </div>
+        
+        <div class="characteristics-grid">
+          <div class="card">
+            <img src="assets/vata_visual_1768643092400.png" alt="Vata dosha" style="width: 100%; height: 200px; object-fit: cover; border-radius: var(--radius-lg); margin-bottom: var(--space-md);">
+            <h3>Vata</h3>
+            <p><strong>Air & Space Elements</strong></p>
+            <p>Light, creative, mobile constitution. Needs grounding, warming, and nourishing foods for stability.</p>
+          </div>
+          
+          <div class="card">
+            <img src="assets/pitta_visual_1768643109378.png" alt="Pitta dosha" style="width: 100%; height: 200px; object-fit: cover; border-radius: var(--radius-lg); margin-bottom: var(--space-md);">
+            <h3>Pitta</h3>
+            <p><strong>Fire & Water Elements</strong></p>
+            <p>Intense, focused, fiery metabolism. Needs cooling, balancing, and moderate nutrition.</p>
+          </div>
+          
+          <div class="card">
+            <img src="assets/kapha_visual_1768643125674.png" alt="Kapha dosha" style="width: 100%; height: 200px; object-fit: cover; border-radius: var(--radius-lg); margin-bottom: var(--space-md);">
+            <h3>Kapha</h3>
+            <p><strong>Earth & Water Elements</strong></p>
+            <p>Stable, enduring, grounded build. Needs energizing, light, and stimulating foods.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===================== -->
+  <!-- ASSESSMENT VIEW -->
+  <!-- ===================== -->
+  <div id="assessment" class="view">
+    <section class="section">
+      <div class="container">
+        <div class="quiz-container">
+          <h2 class="text-center">Prakriti Assessment</h2>
+          <p class="text-center" style="margin-bottom: var(--space-xl);">
+            Answer these questions honestly based on your natural tendencies throughout your life.
+          </p>
+          
+          <!-- Progress Bar -->
+          <div class="progress-bar">
+            <div id="progressFill" class="progress-fill" style="width: 0%;"></div>
+          </div>
+          <p id="questionNumber" class="text-center" style="color: var(--text-tertiary); margin-bottom: var(--space-xl);">
+            Question 1 of 15
+          </p>
+          
+          <!-- Question Container -->
+          <div id="questionContainer"></div>
+          
+          <!-- Navigation Buttons -->
+          <div class="quiz-navigation">
+            <button id="prevBtn" class="btn btn-outline" onclick="previousQuestion()" style="display: none;">
+              Previous
+            </button>
+            <div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===================== -->
+  <!-- RESULTS VIEW -->
+  <!-- ===================== -->
+  <div id="results" class="view">
+    <section class="section">
+      <div class="container">
+        <div class="results-container">
+          <!-- Dosha Hero -->
+          <div id="doshaHero" class="dosha-hero"></div>
+          
+          <!-- Dosha Score Visualization -->
+          <h2 class="text-center">Your Dosha Balance</h2>
+          <div id="doshaScores" class="dosha-visualization"></div>
+          
+          <!-- Characteristics -->
+          <h2 class="text-center mt-lg">Understanding Your Constitution</h2>
+          <div id="doshaCharacteristics" class="characteristics-grid"></div>
+          
+          <!-- CTA to Products -->
+          <div class="text-center mt-lg">
+            <button class="btn btn-primary btn-large" onclick="viewProducts()">
+              View Personalized Products
+            </button>
+            <button class="btn btn-outline btn-large" onclick="startAssessment()">
+              Retake Assessment
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===================== -->
+  <!-- PRODUCTS VIEW -->
+  <!-- ===================== -->
+  <div id="products" class="view">
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>PrakritiNutra™ Product Portfolio</h2>
+          <p>
+            Scientifically formulated nutrition products tailored to your unique Prakriti.<br>
+            Each product is optimized for specific dosha requirements.
+          </p>
+        </div>
+        
+        <div id="productsGrid" class="products-grid"></div>
+        
+        <!-- Back to Home -->
+        <div class="text-center mt-lg">
+          <button class="btn btn-outline btn-large" onclick="showView('home')">
+            Back to Home
+          </button>
+          <button class="btn btn-primary btn-large" onclick="startAssessment()">
+            Take Assessment
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="app.js"></script>
+</body>
+</html>
